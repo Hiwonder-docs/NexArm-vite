@@ -445,6 +445,8 @@ function resolveLocalImagePath(markdownId: string, src: string) {
 }
 
 function addImageDimensionsToTag(tag: string, markdownId: string) {
+  // Legacy tags sometimes omit the space between src and style/size attributes.
+  tag = tag.replace(/(["'])(?=(?:style|width|height)\s*=)/gi, '$1 ')
   if (hasAttribute(tag, 'width') && hasAttribute(tag, 'height')) {
     return addImageAspectRatioToTag(tag)
   }
